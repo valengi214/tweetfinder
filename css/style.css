@@ -1,0 +1,71 @@
+@font-face {
+    font-family: 'Pretendard-Regular';
+    src: url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Pretendard-Black';
+    src: url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+}
+
+h2{
+  font-family:'Pretendard-Black';
+}
+label,input,button,div{
+  font-family:'Pretendard-Regular';
+  font-size: 11.5pt;
+}
+.form-control{
+  font-family:'Pretendard-Regular';
+  font-size: 11pt;
+}
+
+/* 숨긴 체크박스 */
+#toggle-slider {
+  display: none;
+}
+
+/* 토글 외형 */
+label#toggle-label {
+  display: inline-block;
+  cursor: pointer;
+  width: 40px;
+  height: 22px;
+  background-color: #e0e0e0;
+  border-radius: 999px;
+  position: relative;
+  transition: background-color 0.4s ease-in-out;
+  text-align: center;
+  line-height: 2.5em;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+/* 동그라미 슬라이더 */
+label#toggle-label::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* 체크됐을 때 배경 색, 슬라이더 이동 */
+#toggle-slider:checked + label#toggle-label {
+  background-color: #20d51a;
+  color: white;
+}
+
+#toggle-slider:checked + label#toggle-label::after {
+  left: calc(100% - 20px);
+}
